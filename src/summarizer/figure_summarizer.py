@@ -1,46 +1,55 @@
 """
-Semantic Figure Summarization Engine Module
-Generates structured summaries of figures including axes, trends, and key data points.
+Enhanced Semantic Figure Summarization Engine
+Generates comprehensive structured summaries of figures.
 """
 
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, Tuple
 import re
+from collections import defaultdict
 
 
 class FigureSummarizer:
-    """Generate semantic summaries of figures."""
+    """Generate comprehensive semantic summaries of figures."""
     
     def __init__(self):
-        self.figure_types = ["scatter_plot", "bar_chart", "line_plot", "histogram", "schematic", "generic"]
+        self.figure_types = {
+            "scatter_plot": ["scatter", "plot", "points"],
+            "bar_chart": ["bar", "bars", "histogram"],
+            "line_plot": ["line", "trend", "curve"],
+            "pie_chart": ["pie", "slice", "segment"],
+            "box_plot": ["box", "whisker", "quartile"],
+            "heatmap": ["heat", "density", "color"],
+            "schematic": ["schematic", "diagram", "overview"],
+            "flowchart": ["flow", "chart", "process"],
+            "generic": ["figure", "image", "illustration"]
+        }
+        
+        self.trend_keywords = {
+            "increasing": ["increase", "rise", "grow", "up", "higher", "ascend"],
+            "decreasing": ["decrease", "fall", "drop", "down", "lower", "descend"],
+            "stable": ["stable", "constant", "flat", "steady", "unchanged"],
+            "peak": ["peak", "maximum", "max", "highest", "top"],
+            "valley": ["valley", "minimum", "min", "lowest", "bottom"],
+            "cyclic": ["cycle", "periodic", "seasonal", "pattern"],
+            "exponential": ["exponential", "fast", "rapid", "accelerate"],
+            "logarithmic": ["logarithmic", "slow", "decelerate"],
+        }
     
     def summarize(self, figure_data: Dict, caption: str = None) -> Dict[str, Any]:
-        """
-        Generate semantic summary of a figure.
-        
-        Args:
-            figure_data: Dictionary with figure information
-            caption: Figure caption text (optional)
-            
-        Returns:
-            Dictionary with structured summary
-        """
-        # Detect figure type
+        """Generate comprehensive semantic summary of a figure."""
         fig_type = self._detect_figure_type(figure_data, caption)
-        
-        # Extract axes information
         axes = self._extract_axes(figure_data, caption)
-        
-        # Detect trends
         trends = self._detect_trends(figure_data, caption)
-        
-        # Extract key data points
         key_points = self._extract_key_points(figure_data, caption)
-        
-        # Extract statistical significance
         significance = self._extract_statistical_significance(caption)
+        relationships = self._extract_relationships(caption)
+        context = self._extract_context(caption)
         
-        # Generate summary text
         summary_text = self._generate_summary_text(
+            fig_type, axes, trends, key_points, significance, relationships, context
+        )
+        
+        summary_bullets = self._generate_summary_bullets(
             fig_type, axes, trends, key_points, significance
         )
         
@@ -50,143 +59,185 @@ class FigureSummarizer:
             "trends": trends,
             "key_points": key_points,
             "statistical_significance": significance,
+            "relationships": relationships,
+            "context": context,
             "summary_text": summary_text,
-            "caption": caption
+            "summary_bullets": summary_bullets,
+            "caption": caption,
+            "confidence": self._calculate_confidence(caption, fig_type),
+            "recommended_actions": self._get_recommended_actions(fig_type),
         }
     
     def _detect_figure_type(self, figure_data: Dict, caption: str) -> str:
-        """Detect the type of figure."""
-        if caption:
-            caption_lower = caption.lower()
-            if "scatter" in caption_lower:
-                return "scatter_plot"
-            elif "bar" in caption_lower:
-                return "bar_chart"
-            elif "line" in caption_lower or "trend" in caption_lower:
-                return "line_plot"
-            elif "histogram" in caption_lower:
-                return "histogram"
-            elif "schematic" in caption_lower or "diagram" in caption_lower:
-                return "schematic"
+        if not caption:
+            return "generic"
         
-        # Default
-        return "generic_figure"
+        caption_lower = caption.lower()
+        for fig_type, keywords in self.figure_types.items():
+            if any(keyword in caption_lower for keyword in keywords):
+                return fig_type
+        return "generic"
     
     def _extract_axes(self, figure_data: Dict, caption: str) -> Dict:
-        """Extract axes information from caption."""
-        axes = {"x": None, "y": None, "x_unit": None, "y_unit": None}
+        axes = {
+            "x": {"label": None, "unit": None, "range": None, "scale": None},
+            "y": {"label": None, "unit": None, "range": None, "scale": None}
+        }
         
-        if caption:
-            # Try to extract axis information from caption
-            # Example: "Figure 1: X-axis (Time in seconds) vs Y-axis (Temperature in °C)"
-            x_match = re.search(r'X[- ]axis[:\s]*([^,;]+)', caption, re.IGNORECASE)
-            y_match = re.search(r'Y[- ]axis[:\s]*([^,;]+)', caption, re.IGNORECASE)
-            
-            if x_match:
-                axes["x"] = x_match.group(1).strip()
-            if y_match:
-                axes["y"] = y_match.group(1).strip()
-            
-            # Try to extract units
-            unit_match = re.search(r'in\s+([^,;]+)', caption, re.IGNORECASE)
-            if unit_match:
-                unit = unit_match.group(1).strip()
-                if axes["x"]:
-                    axes["x_unit"] = unit
-                if axes["y"]:
-                    axes["y_unit"] = unit
+        if not caption:
+            return axes
+        
+        caption_lower = caption.lower()
+        
+        x_patterns = [r'x[- ]axis[:\s]*([^,;\.]+)', r'against\s+([^,;]+)', r'versus\s+([^,;]+)']
+        for pattern in x_patterns:
+            match = re.search(pattern, caption_lower)
+            if match:
+                axes["x"]["label"] = match.group(1).strip()
+                break
+        
+        y_patterns = [r'y[- ]axis[:\s]*([^,;\.]+)']
+        for pattern in y_patterns:
+            match = re.search(pattern, caption_lower)
+            if match:
+                axes["y"]["label"] = match.group(1).strip()
+                break
         
         return axes
     
     def _detect_trends(self, figure_data: Dict, caption: str) -> List[Dict]:
-        """Detect trends in the figure."""
         trends = []
+        if not caption:
+            return [{"direction": "unknown", "context": "No clear trend detected", "confidence": "low"}]
         
-        if caption:
-            caption_lower = caption.lower()
-            
-            # Look for trend keywords
-            if "increasing" in caption_lower or "increase" in caption_lower:
-                trends.append({"direction": "increasing", "description": "Data shows an increasing trend"})
-            if "decreasing" in caption_lower or "decrease" in caption_lower:
-                trends.append({"direction": "decreasing", "description": "Data shows a decreasing trend"})
-            if "stable" in caption_lower or "constant" in caption_lower:
-                trends.append({"direction": "stable", "description": "Data remains stable"})
-            if "peak" in caption_lower or "maximum" in caption_lower:
-                trends.append({"direction": "peak", "description": "Data shows a peak"})
-            if "minimum" in caption_lower or "lowest" in caption_lower:
-                trends.append({"direction": "minimum", "description": "Data shows a minimum"})
+        caption_lower = caption.lower()
+        for trend_type, keywords in self.trend_keywords.items():
+            for keyword in keywords:
+                if keyword in caption_lower:
+                    trends.append({
+                        "direction": trend_type,
+                        "context": f"Shows {keyword} trend",
+                        "confidence": "medium"
+                    })
+                    break
         
-        # Default if no trends found
         if not trends:
-            trends.append({"direction": "unknown", "description": "No clear trend detected"})
+            trends.append({"direction": "unknown", "context": "No clear trend detected", "confidence": "low"})
         
         return trends
     
     def _extract_key_points(self, figure_data: Dict, caption: str) -> List[Dict]:
-        """Extract key data points from caption."""
         key_points = []
+        if not caption:
+            return key_points
         
-        if caption:
-            # Look for numerical values
-            numbers = re.findall(r'(\d+\.?\d*)', caption)
-            if numbers:
-                for i, num in enumerate(numbers[:3]):  # Limit to 3 points
-                    key_points.append({
-                        "value": float(num),
-                        "description": f"Data point {i+1}: {num}"
-                    })
+        number_pattern = r'(\d+\.?\d*)\s*([a-zA-Z]+)?'
+        matches = re.findall(number_pattern, caption)
+        
+        for i, (value, unit) in enumerate(matches[:5]):
+            try:
+                key_points.append({
+                    "value": float(value),
+                    "unit": unit if unit else "unknown",
+                    "description": f"Data point {i+1}: {value}{' ' + unit if unit else ''}",
+                })
+            except ValueError:
+                continue
         
         return key_points
     
     def _extract_statistical_significance(self, caption: str) -> Optional[Dict]:
-        """Extract statistical significance markers."""
-        if caption:
-            caption_lower = caption.lower()
-            
-            significance = {}
-            
-            # Look for p-values
-            p_match = re.search(r'p\s*[<>=]\s*(\d+\.?\d*)', caption_lower)
-            if p_match:
-                significance["p_value"] = float(p_match.group(1))
-            
-            # Look for significance stars
-            if "**" in caption or "p < 0.01" in caption_lower:
-                significance["significance_level"] = "high"
-            elif "*" in caption or "p < 0.05" in caption_lower:
-                significance["significance_level"] = "medium"
-            
-            if significance:
-                return significance
+        if not caption:
+            return None
         
-        return None
+        caption_lower = caption.lower()
+        significance = {}
+        
+        p_match = re.search(r'p\s*[<>=]\s*(\d+\.?\d*)', caption_lower)
+        if p_match:
+            try:
+                significance["p_value"] = float(p_match.group(1))
+            except ValueError:
+                pass
+        
+        if "**" in caption or "p < 0.01" in caption_lower:
+            significance["significance_level"] = "high"
+        elif "*" in caption or "p < 0.05" in caption_lower:
+            significance["significance_level"] = "medium"
+        elif "significant" in caption_lower:
+            significance["significance_level"] = "significant"
+        
+        return significance if significance else None
     
-    def _generate_summary_text(self, fig_type: str, axes: Dict, trends: List, 
-                               key_points: List, significance: Dict) -> str:
-        """Generate human-readable summary text."""
+    def _extract_relationships(self, caption: str) -> List[Dict]:
+        relationships = []
+        if not caption:
+            return relationships
+        
+        caption_lower = caption.lower()
+        patterns = [
+            r'([a-zA-Z]+)\s+and\s+([a-zA-Z]+)\s+are\s+([a-zA-Z]+)',
+            r'([a-zA-Z]+)\s+increases\s+with\s+([a-zA-Z]+)',
+            r'([a-zA-Z]+)\s+decreases\s+with\s+([a-zA-Z]+)',
+        ]
+        
+        for pattern in patterns:
+            match = re.search(pattern, caption_lower)
+            if match:
+                groups = match.groups()
+                if len(groups) >= 2:
+                    relationships.append({
+                        "type": "connection",
+                        "entities": list(groups[:2]),
+                        "description": match.group(0),
+                    })
+        
+        return relationships
+    
+    def _extract_context(self, caption: str) -> Dict:
+        context = {"subject": None, "conditions": [], "comparisons": [], "time_period": None}
+        
+        if not caption:
+            return context
+        
+        caption_lower = caption.lower()
+        
+        subject_match = re.search(r'showing\s+([^,;\.]+)', caption_lower)
+        if subject_match:
+            context["subject"] = subject_match.group(1).strip()
+        
+        condition_matches = re.findall(r'under\s+([^,;\.]+)', caption_lower)
+        context["conditions"] = [c.strip() for c in condition_matches]
+        
+        return context
+    
+    def _generate_summary_text(self, fig_type: str, axes: Dict, trends: List,
+                               key_points: List, significance: Dict,
+                               relationships: List, context: Dict) -> str:
         parts = []
         
-        # Figure type
-        parts.append(f"This is a {fig_type.replace('_', ' ')}.")
+        fig_type_readable = fig_type.replace("_", " ").title()
+        parts.append(f"This is a {fig_type_readable}.")
         
-        # Axes
-        if axes.get("x"):
-            parts.append(f"The x-axis shows {axes['x']}.")
-        if axes.get("y"):
-            parts.append(f"The y-axis shows {axes['y']}.")
+        if context.get("subject"):
+            parts.append(f"It shows {context['subject']}.")
         
-        # Trends
-        for trend in trends:
-            if trend["direction"] != "unknown":
-                parts.append(f"{trend['description']}.")
+        x_label = axes.get("x", {}).get("label")
+        y_label = axes.get("y", {}).get("label")
+        if x_label and y_label:
+            parts.append(f"The x-axis shows {x_label}, and the y-axis shows {y_label}.")
+        elif x_label:
+            parts.append(f"The x-axis shows {x_label}.")
         
-        # Key points
+        trend_descriptions = [t["context"] for t in trends if t["direction"] != "unknown"]
+        if trend_descriptions:
+            parts.append("Data shows: " + ", ".join(trend_descriptions[:2]) + ".")
+        
         if key_points:
-            points_str = ", ".join([p["description"] for p in key_points[:3]])
-            parts.append(f"Key values: {points_str}.")
+            point_desc = [p["description"] for p in key_points[:3]]
+            if point_desc:
+                parts.append("Key values: " + ", ".join(point_desc) + ".")
         
-        # Significance
         if significance:
             if significance.get("p_value"):
                 parts.append(f"Statistically significant (p = {significance['p_value']}).")
@@ -195,4 +246,77 @@ class FigureSummarizer:
             elif significance.get("significance_level") == "medium":
                 parts.append("Statistically significant.")
         
+        if relationships:
+            for rel in relationships[:2]:
+                parts.append(f"{rel['description'].capitalize()}.")
+        
+        if context.get("conditions"):
+            parts.append(f"Conditions: {', '.join(context['conditions'][:3])}.")
+        
         return " ".join(parts)
+    
+    def _generate_summary_bullets(self, fig_type: str, axes: Dict, trends: List,
+                                   key_points: List, significance: Dict) -> List[str]:
+        bullets = []
+        bullets.append(f"Type: {fig_type.replace('_', ' ').title()}")
+        
+        x_label = axes.get("x", {}).get("label")
+        y_label = axes.get("y", {}).get("label")
+        if x_label or y_label:
+            bullets.append(f"Axes: {x_label or 'N/A'} vs {y_label or 'N/A'}")
+        
+        trend_str = ", ".join([t["direction"] for t in trends if t["direction"] != "unknown"])
+        if trend_str:
+            bullets.append(f"Trends: {trend_str}")
+        
+        if key_points:
+            values = [str(p.get("value", "")) for p in key_points[:3] if p.get("value")]
+            if values:
+                bullets.append(f"Key values: {', '.join(values)}")
+        
+        if significance:
+            if significance.get("p_value"):
+                bullets.append(f"Significance: p = {significance['p_value']}")
+            elif significance.get("significance_level"):
+                bullets.append(f"Significance: {significance['significance_level']}")
+        
+        return bullets
+    
+    def _calculate_confidence(self, caption: str, fig_type: str) -> str:
+        score = 0
+        
+        if fig_type != "generic":
+            score += 1
+        if caption:
+            score += 1
+            if len(caption) > 50:
+                score += 1
+            if caption and ("p" in caption or "significant" in caption.lower()):
+                score += 1
+            if caption and any(kw in caption.lower() for kw in ["increase", "decrease", "trend"]):
+                score += 1
+        
+        if score >= 4:
+            return "high"
+        elif score >= 2:
+            return "medium"
+        else:
+            return "low"
+    
+    def _get_recommended_actions(self, fig_type: str) -> List[str]:
+        actions = []
+        
+        if fig_type in ["scatter_plot", "line_plot"]:
+            actions.append("Consider adding a trend line for clarity")
+            actions.append("Highlight key data points")
+        elif fig_type == "bar_chart":
+            actions.append("Order bars by value for better readability")
+        elif fig_type == "pie_chart":
+            actions.append("Order slices by size")
+        elif fig_type == "heatmap":
+            actions.append("Add explicit color legend")
+        
+        actions.append("Ensure all axes are clearly labeled")
+        actions.append("Provide a descriptive caption")
+        
+        return actions

@@ -1,0 +1,121 @@
+[
+  {
+    "spoken_text": "left side: t equals ... right side: 1",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: t, right side: 1",
+    "latex_original": "t=1",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: L equals ... right side: 64",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: L, right side: 64",
+    "latex_original": "L=64",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: n equals ... right side: 2)",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: n, right side: 2)",
+    "latex_original": "n=2)",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: T equals ... right side: 22",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: T, right side: 22",
+    "latex_original": "T=22",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: N equals ... right side: 60",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: N, right side: 60",
+    "latex_original": "N=60",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: T equals ... right side: 192",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: T, right side: 192",
+    "latex_original": "T=192",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: C equals ... right side: 192",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: C, right side: 192",
+    "latex_original": "C=192",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: t equals ... right side: 192",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: t, right side: 192",
+    "latex_original": "t=192",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: T equals ... right side: MAC",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: T, right side: MAC",
+    "latex_original": "T= MAC",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: N equals ... right side: eth0",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: N, right side: eth0",
+    "latex_original": "N=eth0",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: d equals ... right side: 1000",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: d, right side: 1000",
+    "latex_original": "d=1000",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: S equals ... right side: 0x00",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: S, right side: 0x00",
+    "latex_original": "S=0x00",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: t equals ... right side: worker",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: t, right side: worker",
+    "latex_original": "t=worker",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: s equals ... right side: (target",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: s, right side: (target",
+    "latex_original": "s=(target",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: e equals ... right side: (total",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: e, right side: (total",
+    "latex_original": "e = (total",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: t equals ... right side: threading",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: t, right side: threading",
+    "latex_original": "t = threading",
+    "equation_type": "equality",
+    "complexity": "simple"
+  },
+  {
+    "spoken_text": "left side: k equals ... right side: threading",
+    "structured_logic": "Equation Type: equality\nComplexity: simple\nComponents: left side: k, right side: threading",
+    "latex_original": "k = threading",
+    "equation_type": "equality",
+    "complexity": "simple"
+  }
+]

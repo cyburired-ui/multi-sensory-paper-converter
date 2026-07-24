@@ -1,0 +1,567 @@
+{
+  "prose_length": 7629,
+  "equation_count": 17,
+  "figure_count": 13,
+  "summary_count": 13,
+  "figures": [
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    },
+    {
+      "figure_type": "generic",
+      "axes": {
+        "x": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        },
+        "y": {
+          "label": null,
+          "unit": null,
+          "range": null,
+          "scale": null
+        }
+      },
+      "trends": [
+        {
+          "direction": "unknown",
+          "context": "No clear trend detected",
+          "confidence": "low"
+        }
+      ],
+      "key_points": [],
+      "statistical_significance": null,
+      "relationships": [],
+      "context": {
+        "subject": null,
+        "conditions": [],
+        "comparisons": [],
+        "time_period": null
+      },
+      "summary_text": "This is a Generic.",
+      "summary_bullets": [
+        "Type: Generic"
+      ],
+      "caption": "",
+      "confidence": "low",
+      "recommended_actions": [
+        "Ensure all axes are clearly labeled",
+        "Provide a descriptive caption"
+      ]
+    }
+  ]
+}

@@ -1,12 +1,7 @@
-"""
-Enhanced Tactile-Graphic Description Generator Module
-Produces high-quality embossing-ready SVG specifications.
-"""
-
 import svgwrite
 from svgwrite.shapes import Circle, Rect, Line, Polyline
 from svgwrite.path import Path
-from typing import Dict, List, Any, Optional, Tuple
+from typing import Dict, List, Any, Optional
 import math
 import random
 
@@ -16,24 +11,15 @@ class TactileGenerator:
     
     def __init__(self):
         self.config = {
-            "width": 1000,
-            "height": 800,
-            "margin": 100,
-            "stroke_width": 2.5,
+            "width": 800,
+            "height": 600,
+            "margin": 80,
+            "stroke_width": 2,
             "stroke_color": "black",
             "fill_color": "none",
-            "point_radius": 6,
+            "point_radius": 5,
             "line_width": 3,
             "bar_width": 30,
-        }
-        
-        self.textures = {
-            "solid": self._solid_texture,
-            "dots": self._dots_texture,
-            "dashes": self._dashes_texture,
-            "crosshatch": self._crosshatch_texture,
-            "stripes": self._stripes_texture,
-            "circles": self._circles_texture,
         }
         
         self.figure_types = [
@@ -45,8 +31,17 @@ class TactileGenerator:
     def generate(self, figure_data: Dict) -> Dict[str, Any]:
         """Generate tactile SVG from figure data."""
         fig_id = figure_data.get("id", "figure")
+        
+        # Always generate even if small
         width = figure_data.get("width", self.config["width"])
         height = figure_data.get("height", self.config["height"])
+        
+        # If figure is very small, scale it up
+        if width < 100 or height < 100:
+            scale = 3
+            width = max(width * scale, 300)
+            height = max(height * scale, 200)
+            figure_data["scaled"] = True
         
         analysis = self._analyze_figure(figure_data)
         svg_string = self._build_svg(analysis, width, height)
@@ -202,18 +197,10 @@ class TactileGenerator:
     
     def _build_svg(self, analysis: Dict, width: int, height: int) -> str:
         """Build SVG string from analysis."""
-        dwg = svgwrite.Drawing(
-            size=(width, height),
-            debug=True
-        )
-        
+        dwg = svgwrite.Drawing(size=(width, height))
         margin = self.config["margin"]
         
-        dwg.add(dwg.rect(
-            insert=(0, 0),
-            size=(width, height),
-            fill="white"
-        ))
+        dwg.add(dwg.rect(insert=(0, 0), size=(width, height), fill="white"))
         
         for element in analysis["elements"]:
             self._render_element(dwg, element, width, height, margin)
@@ -244,108 +231,26 @@ class TactileGenerator:
     
     def _render_axes(self, dwg, width: int, height: int, margin: int):
         """Render axes with tick marks and labels."""
-        dwg.add(dwg.line(
-            start=(margin, height - margin),
-            end=(width - margin, height - margin),
-            stroke="black",
-            stroke_width=2.5
-        ))
-        
-        dwg.add(dwg.line(
-            start=(margin, margin),
-            end=(margin, height - margin),
-            stroke="black",
-            stroke_width=2.5
-        ))
-        
-        dwg.add(dwg.polygon(
-            points=[
-                (width - margin - 10, height - margin - 5),
-                (width - margin, height - margin),
-                (width - margin - 10, height - margin + 5)
-            ],
-            fill="black"
-        ))
-        
-        dwg.add(dwg.polygon(
-            points=[
-                (margin - 5, margin + 10),
-                (margin, margin),
-                (margin + 5, margin + 10)
-            ],
-            fill="black"
-        ))
+        dwg.add(dwg.line(start=(margin, height - margin), end=(width - margin, height - margin), stroke="black", stroke_width=2))
+        dwg.add(dwg.line(start=(margin, margin), end=(margin, height - margin), stroke="black", stroke_width=2))
         
         for i in range(6):
             x = margin + (i * (width - 2 * margin) // 5)
-            dwg.add(dwg.line(
-                start=(x, height - margin - 10),
-                end=(x, height - margin + 10),
-                stroke="black",
-                stroke_width=1.5
-            ))
-            
-            if i > 0:
-                dwg.add(dwg.text(
-                    f"{i*2}",
-                    insert=(x - 10, height - margin + 25),
-                    fill="black",
-                    font_size=12,
-                    font_family="Arial"
-                ))
-            
+            dwg.add(dwg.line(start=(x, height - margin - 10), end=(x, height - margin + 10), stroke="black", stroke_width=1))
             y = height - margin - (i * (height - 2 * margin) // 5)
-            dwg.add(dwg.line(
-                start=(margin - 10, y),
-                end=(margin + 10, y),
-                stroke="black",
-                stroke_width=1.5
-            ))
-            
-            if i > 0:
-                dwg.add(dwg.text(
-                    f"{i*2}",
-                    insert=(margin - 35, y + 5),
-                    fill="black",
-                    font_size=12,
-                    font_family="Arial"
-                ))
+            dwg.add(dwg.line(start=(margin - 10, y), end=(margin + 10, y), stroke="black", stroke_width=1))
         
-        dwg.add(dwg.text(
-            "X Axis",
-            insert=(width // 2 - 30, height - 15),
-            fill="black",
-            font_size=14,
-            font_weight="bold"
-        ))
-        
-        dwg.add(dwg.text(
-            "Y Axis",
-            insert=(15, height // 2),
-            fill="black",
-            font_size=14,
-            font_weight="bold",
-            transform=f"rotate(-90, 15, {height // 2})"
-        ))
+        dwg.add(dwg.text("X Axis", insert=(width // 2 - 30, height - 10), fill="black", font_size=14))
+        dwg.add(dwg.text("Y Axis", insert=(10, height // 2), fill="black", font_size=14, transform=f"rotate(-90, 10, {height // 2})"))
     
     def _render_scatter(self, dwg, width: int, height: int, margin: int, count: int):
-        """Render scatter plot points."""
         random.seed(42)
-        
         for i in range(count):
             x = margin + 50 + random.randint(0, width - 2 * margin - 100)
             y = margin + 50 + random.randint(0, height - 2 * margin - 100)
-            
-            dwg.add(dwg.circle(
-                center=(x, y),
-                r=self.config["point_radius"],
-                fill="black",
-                stroke="black",
-                stroke_width=1
-            ))
+            dwg.add(dwg.circle(center=(x, y), r=5, fill="black", stroke="black", stroke_width=1))
     
     def _render_bars(self, dwg, width: int, height: int, margin: int, count: int):
-        """Render bar chart."""
         bar_width = min(60, (width - 2 * margin) // (count * 2))
         bar_spacing = (width - 2 * margin - count * bar_width) // (count + 1)
         
@@ -353,48 +258,19 @@ class TactileGenerator:
             x = margin + bar_spacing + i * (bar_width + bar_spacing)
             bar_height = (height - 2 * margin) * (i + 1) // (count + 1)
             y = height - margin - bar_height
-            
-            dwg.add(dwg.rect(
-                insert=(x, y),
-                size=(bar_width, bar_height),
-                fill="black",
-                stroke="black",
-                stroke_width=2
-            ))
-            
-            dwg.add(dwg.text(
-                f"Cat{i+1}",
-                insert=(x + 5, height - margin + 20),
-                fill="black",
-                font_size=10
-            ))
+            dwg.add(dwg.rect(insert=(x, y), size=(bar_width, bar_height), fill="black", stroke="black", stroke_width=2))
+            dwg.add(dwg.text(f"Cat{i+1}", insert=(x + 5, height - margin + 20), fill="black", font_size=10))
     
     def _render_line(self, dwg, width: int, height: int, margin: int, points: int):
-        """Render line plot."""
         line_points = []
-        
         for i in range(points):
             x = margin + 50 + i * (width - 2 * margin - 100) // (points - 1)
             y = height - margin - 50 - (i * (height - 2 * margin - 100) // (points - 1)) * 0.7
             line_points.append((x, y))
-            
-            dwg.add(dwg.circle(
-                center=(x, y),
-                r=6,
-                fill="black",
-                stroke="black",
-                stroke_width=1
-            ))
-        
-        dwg.add(dwg.polyline(
-            points=line_points,
-            fill="none",
-            stroke="black",
-            stroke_width=3
-        ))
+            dwg.add(dwg.circle(center=(x, y), r=5, fill="black", stroke="black", stroke_width=1))
+        dwg.add(dwg.polyline(points=line_points, fill="none", stroke="black", stroke_width=3))
     
     def _render_pie(self, dwg, width: int, height: int, count: int):
-        """Render pie chart."""
         center_x = width // 2
         center_y = height // 2
         radius = min(width, height) // 3
@@ -415,157 +291,38 @@ class TactileGenerator:
             path.push(f"A {radius} {radius} 0 0 1 {end_x} {end_y}")
             path.push("Z")
             
-            if i % 2 == 0:
-                fill = "black"
-            else:
-                fill = "none"
-            
+            fill = "black" if i % 2 == 0 else "none"
             dwg.add(path.fill(fill).stroke("black", width=2))
             
             label_angle = angle + slice_angle / 2
             label_x = center_x + radius * 0.6 * math.cos(label_angle)
             label_y = center_y + radius * 0.6 * math.sin(label_angle)
-            dwg.add(dwg.text(
-                str(i + 1),
-                insert=(label_x - 5, label_y + 5),
-                fill="black" if fill == "none" else "white",
-                font_size=14,
-                font_weight="bold"
-            ))
+            dwg.add(dwg.text(str(i + 1), insert=(label_x - 5, label_y + 5), fill="black" if fill == "none" else "white", font_size=14))
             
             angle = end_angle
     
     def _render_labels(self, dwg, width: int, height: int, margin: int):
-        """Render title and labels."""
-        dwg.add(dwg.text(
-            "Tactile Figure",
-            insert=(width // 2 - 60, margin // 2),
-            fill="black",
-            font_size=18,
-            font_weight="bold"
-        ))
+        dwg.add(dwg.text("Tactile Figure", insert=(width // 2 - 60, margin // 2), fill="black", font_size=18, font_weight="bold"))
         
         legend_x = width - margin - 150
         legend_y = margin + 50
-        
-        dwg.add(dwg.rect(
-            insert=(legend_x - 10, legend_y - 10),
-            size=(160, 80),
-            fill="none",
-            stroke="black",
-            stroke_width=1
-        ))
-        
-        dwg.add(dwg.text(
-            "Legend",
-            insert=(legend_x + 10, legend_y + 10),
-            fill="black",
-            font_size=12,
-            font_weight="bold"
-        ))
-        
-        dwg.add(dwg.text(
-            "● Data Point",
-            insert=(legend_x + 10, legend_y + 30),
-            fill="black",
-            font_size=10
-        ))
-        
-        dwg.add(dwg.text(
-            "━ Trend Line",
-            insert=(legend_x + 10, legend_y + 50),
-            fill="black",
-            font_size=10
-        ))
+        dwg.add(dwg.rect(insert=(legend_x - 10, legend_y - 10), size=(160, 80), fill="none", stroke="black", stroke_width=1))
+        dwg.add(dwg.text("Legend", insert=(legend_x + 10, legend_y + 10), fill="black", font_size=12, font_weight="bold"))
+        dwg.add(dwg.text("● Data Point", insert=(legend_x + 10, legend_y + 30), fill="black", font_size=10))
+        dwg.add(dwg.text("━ Trend Line", insert=(legend_x + 10, legend_y + 50), fill="black", font_size=10))
     
     def _render_generic(self, dwg, width: int, height: int, margin: int):
-        """Render a generic shape."""
-        dwg.add(dwg.rect(
-            insert=(margin + 50, margin + 50),
-            size=(width - 2 * margin - 100, height - 2 * margin - 100),
-            fill="none",
-            stroke="black",
-            stroke_width=3
-        ))
+        dwg.add(dwg.rect(insert=(margin + 50, margin + 50), size=(width - 2 * margin - 100, height - 2 * margin - 100), fill="none", stroke="black", stroke_width=3))
         
         for i in range(5):
             x = margin + 80 + i * (width - 2 * margin - 160) // 4
-            dwg.add(dwg.line(
-                start=(x, margin + 60),
-                end=(x, height - margin - 60),
-                stroke="black",
-                stroke_width=0.5,
-                stroke_dasharray="5,5"
-            ))
-            
+            dwg.add(dwg.line(start=(x, margin + 60), end=(x, height - margin - 60), stroke="black", stroke_width=0.5, stroke_dasharray="5,5"))
             y = margin + 80 + i * (height - 2 * margin - 160) // 4
-            dwg.add(dwg.line(
-                start=(margin + 60, y),
-                end=(width - margin - 60, y),
-                stroke="black",
-                stroke_width=0.5,
-                stroke_dasharray="5,5"
-            ))
+            dwg.add(dwg.line(start=(margin + 60, y), end=(width - margin - 60, y), stroke="black", stroke_width=0.5, stroke_dasharray="5,5"))
     
     def _add_braille_label(self, dwg, width: int, height: int):
-        """Add braille label placeholder."""
-        dwg.add(dwg.text(
-            "BRAILLE LABEL",
-            insert=(width // 2 - 50, height - 30),
-            fill="black",
-            font_size=16,
-            font_family="Arial"
-        ))
+        dwg.add(dwg.text("BRAILLE LABEL", insert=(width // 2 - 50, height - 20), fill="black", font_size=14))
     
     def _add_title(self, dwg, width: int, height: int, fig_type: str):
-        """Add figure title."""
         title = fig_type.replace("_", " ").title()
-        dwg.add(dwg.text(
-            title,
-            insert=(width // 2 - len(title) * 5, 30),
-            fill="black",
-            font_size=20,
-            font_weight="bold"
-        ))
-    
-    def _solid_texture(self, dwg, x: int, y: int, width: int, height: int):
-        return dwg.rect(insert=(x, y), size=(width, height), fill="black", stroke="black")
-    
-    def _dots_texture(self, dwg, x: int, y: int, width: int, height: int):
-        group = dwg.g()
-        for i in range(int(width / 10)):
-            for j in range(int(height / 10)):
-                group.add(dwg.circle(center=(x + i*10 + 5, y + j*10 + 5), r=2, fill="black"))
-        return group
-    
-    def _dashes_texture(self, dwg, x: int, y: int, width: int, height: int):
-        group = dwg.g()
-        for i in range(int(height / 10)):
-            group.add(dwg.line(
-                start=(x, y + i*10), end=(x + width, y + i*10),
-                stroke="black", stroke_width=1, stroke_dasharray="5,3"
-            ))
-        return group
-    
-    def _crosshatch_texture(self, dwg, x: int, y: int, width: int, height: int):
-        group = dwg.g()
-        for i in range(int((width + height) / 10)):
-            group.add(dwg.line(start=(x + i*10, y), end=(x, y + i*10), stroke="black", stroke_width=0.5))
-            group.add(dwg.line(start=(x + i*10, y + height), end=(x + width, y + height - i*10), stroke="black", stroke_width=0.5))
-        return group
-    
-    def _stripes_texture(self, dwg, x: int, y: int, width: int, height: int):
-        group = dwg.g()
-        for i in range(int(width / 10)):
-            group.add(dwg.line(start=(x + i*10, y), end=(x + i*10, y + height), stroke="black", stroke_width=1))
-        return group
-    
-    def _circles_texture(self, dwg, x: int, y: int, width: int, height: int):
-        group = dwg.g()
-        for i in range(int(width / 15)):
-            for j in range(int(height / 15)):
-                group.add(dwg.circle(
-                    center=(x + i*15 + 7, y + j*15 + 7),
-                    r=4, fill="none", stroke="black", stroke_width=1
-                ))
-        return group
+        dwg.add(dwg.text(title, insert=(width // 2 - len(title) * 5, 30), fill="black", font_size=20, font_weight="bold"))

@@ -1,0 +1,34 @@
+# Core dependencies
+pymupdf
+pdfplumber
+Pillow
+svgwrite
+
+# AI/ML
+torch
+transformers
+openai
+
+# Audio
+gTTS
+pydub
+
+# Web framework
+fastapi
+uvicorn
+streamlit
+
+# Utilities
+numpy
+pandas
+python-dotenv
+pydantic
+tqdm
+
+# Testing
+pytest
+pytest-cov
+
+# Documentation
+mkdocs
+mkdocs-material
